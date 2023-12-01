@@ -54,6 +54,12 @@ namespace NinjaTrader.NinjaScript.Strategies
 				Psar_acceleration					= 0.02;
 				Psar_accelerationMax					= 0.2;
 				Psar_accelerationStep					= 0.02;
+				
+				TrendLines_strength = 10;
+				TrendLines_numberOfTrendLines = 3;
+				TrendLines_oldTrendOpacity = 25;
+				TrendLines_alertOnBreak = false;
+
 
 				AddPlot(new Stroke(Brushes.Red), PlotStyle.Dot, "ParabolicSAR");
 			}
@@ -67,11 +73,11 @@ namespace NinjaTrader.NinjaScript.Strategies
 			if (BarsInProgress != 0) 
 				return;
 
-			double psarVal = ParabolicSAR(Psar_acceleration, Psar_accelerationMax, Psar_accelerationStep)[0];
+			// double psarVal = ParabolicSAR(Psar_acceleration, Psar_accelerationMax, Psar_accelerationStep)[0];
 				Values[0][0] = ParabolicSAR(Psar_acceleration, Psar_accelerationMax, Psar_accelerationStep)[0];
 
 //			Draw.Dot(this, "ParabolicSAR", true, 0, psarVal, Brushes.Blue);
-			Draw.Dot(this, "ParabolicSARDot", false, 0, psarVal, Brushes.Red);
+			// Draw.Dot(this, "ParabolicSARDot", false, 0, psarVal, Brushes.Red);
 		}
 
 		#region Properties
@@ -91,6 +97,33 @@ namespace NinjaTrader.NinjaScript.Strategies
 		[Range(0.02, double.MaxValue)]
 		[Display(Name="Psar_accelerationStep", Order=3, GroupName="Parameters")]
 		public double Psar_accelerationStep
+		{ get; set; }
+		#endregion
+
+		[NinjaScriptProperty]
+		[Range(10, int.MaxValue)]
+		[Display(Name="TrendLines_strength", Order=4, GroupName="Parameters")]
+		public int TrendLines_strength
+		{ get; set; }
+		#endregion
+
+		[NinjaScriptProperty]
+		[Range(3, int.MaxValue)]
+		[Display(Name="TrendLines_numberOfTrendLines", Order=5, GroupName="Parameters")]
+		public int TrendLines_numberOfTrendLines
+		{ get; set; }
+		#endregion
+
+		[NinjaScriptProperty]
+		[Range(25, int.MaxValue)]
+		[Display(Name="TrendLines_oldTrendOpacity", Order=6, GroupName="Parameters")]
+		public int TrendLines_oldTrendOpacity
+		{ get; set; }
+		#endregion
+
+		[NinjaScriptProperty]
+		[Display(Name="TrendLines_alertOnBreak", Order=6, GroupName="Parameters")]
+		public bool TrendLines_alertOnBreak
 		{ get; set; }
 		#endregion
 
